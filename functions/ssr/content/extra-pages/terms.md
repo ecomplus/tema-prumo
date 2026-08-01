@@ -7,14 +7,11 @@ hero:
 sections: []
 ---
 
-## Tendere quoque liquidus
+> **Conteúdo pendente.** Esta é uma loja de demonstração de nicho — os termos
+> de uso e a política de privacidade dependem da razão social, do CNPJ e das
+> práticas reais de tratamento de dados do lojista, e não devem ser
+> preenchidos por suposição. Substitua esta página antes de qualquer uso
+> público.
 
-Lorem markdownum renascitur cineres, sed surgit muneribusque vidit laudatve
-pectus verba, ad incerti Hyrie. Amici urbes micantes serpens incendia, neve opus
-standi summa.
-
-1. Contenta adpellatque temptata vocabula
-2. Caesae captatus quas Oenidae harenae
-3. Coronida elabique retinebat sinat et ceditis vel
-4. Fuerat operis evanuit harenosae illo
-5. Hic possis ignotae terris Perseus aliquid
+O texto anterior (lorem ipsum do template `ecomplus/store`) foi removido para
+não passar por conteúdo real.

@@ -1,8 +1,8 @@
 {
-  "name": "@ecomplus/store",
+  "name": "@ecomplus/store-prumo",
   "private": true,
   "type": "module",
-  "description": "E-Com Plus Cloud Commerce starter store",
+  "description": "Loja demo de nicho de moda masculina (marca Prumo) sobre o starter Cloud Commerce",
   "scripts": {
     "dev": "cloudcommerce",
     "logs": "cloudcommerce logs",

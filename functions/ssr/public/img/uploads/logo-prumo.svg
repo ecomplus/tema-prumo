@@ -1,0 +1,21 @@
+<!--
+  Wordmark placeholder da variante "Prumo" (moda masculina) — FONTE EDITÁVEL.
+  A loja serve o PNG gerado daqui: o `Picture` do storefront passa a imagem
+  pelo serviço de imagem do Astro, que rejeita `svg+xml`.
+
+  Regerar após editar:
+    node /tmp/rasterize.mjs <caminho-do-sharp> logo-prumo.svg logo-prumo.png 600
+
+  "Prumo" é o fio com peso que define a vertical exata — nome escolhido pelo
+  eixo do nicho: caimento e medida, não tendência. Fontes são as instaladas no
+  ambiente que rasteriza (DejaVu/Ubuntu), não as do design final.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="Prumo">
+  <!-- fio de prumo -->
+  <g stroke="#3f4a35" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M28 14v26" />
+  </g>
+  <path d="M28 40l7 10-7 10-7-10z" fill="#a8763e" />
+  <text x="56" y="42" font-family="Ubuntu Sans, DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#3f4a35" letter-spacing="1">PRUMO</text>
+  <text x="57" y="58" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" fill="#646b58" letter-spacing="2.6">ALFAIATARIA E CAMISARIA</text>
+</svg>

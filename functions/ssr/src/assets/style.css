@@ -1,3 +1,25 @@
+/*
+ * Design system da variante Prumo (moda masculina).
+ * Referência de mercado: Reserva — heritage, utilitário, terroso.
+ *
+ * O starter entrega `.ui-title` em `font-black italic`, e é ele que faz toda
+ * loja derivada do template parecer com as outras. Aqui o idioma é de
+ * etiqueta de alfaiataria: grotesca larga em CAIXA ALTA com tracking
+ * apertado, canto quase reto, botão sólido sem brilho.
+ *
+ * Note o contraste deliberado com a variante feminina (Alinhavo): lá serifada
+ * fina, canto reto e muito respiro; aqui grotesca pesada, densidade maior.
+ * As duas lojas de moda não podem parecer a mesma coisa com cor trocada.
+ *
+ * ATENÇÃO — `customCode.css` do CMS não funciona hoje (o `<style>` do
+ * `Base.astro` no pacote não interpola a expressão). Variáveis de fonte aqui.
+ */
+
+:root {
+  --custom-font-sans: 'Archivo';
+  --font-brand: 'Archivo', system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -21,26 +43,25 @@ a, button, button > *, [role=button], [role=button] > * {
 }
 
 [class*=ui-btn] {
-  @apply inline-block text-base font-medium px-4 py-2 rounded
-  border-2 border-transparent underline-offset-4 decoration-2
-  shadow focus:ring-1 focus:ring-offset-1 active:ring-2;
+  @apply inline-block text-sm font-bold uppercase tracking-wide
+  px-6 py-2.5 rounded-sm border-2 border-transparent
+  focus:ring-1 focus:ring-offset-1 active:ring-2;
 }
 .ui-btn-sm {
-  @apply text-sm px-3 py-1.5 border-1;
+  @apply text-xs px-4 py-1.5 border-1;
 }
 .ui-btn-lg {
-  @apply text-lg font-bold px-6 py-3 lg:text-base lg:py-2.5 active:ring-3;
+  @apply text-base px-8 py-3.5 lg:py-3 active:ring-3;
 }
 .ui-btn-primary {
   @apply primary border-primary hover:primary-bold ring-primary/30;
 }
 .ui-btn-secondary {
-  @apply bg-secondary-100/50 text-secondary border-secondary
-  hover:secondary ring-secondary/30;
+  @apply bg-transparent text-primary border-primary
+  hover:primary ring-secondary/30;
 }
 .ui-btn-contrast {
-  @apply bg-white text-primary hover:bg-primary-100 ring-white/30
-  decoration-primary-300 underline shadow-none;
+  @apply bg-white text-primary hover:bg-primary-100 ring-white/30 shadow-none;
 }
 .ui-btn-danger {
   @apply bg-danger-50 text-danger-700 border-danger-100
@@ -48,16 +69,17 @@ a, button, button > *, [role=button], [role=button] > * {
   hover:border-danger-600 ring-danger-600/30;
 }
 
+/* Caixa alta com tracking negativo: etiqueta, não manchete. */
 .ui-text-brand, .ui-title {
-  @apply font-brand font-black italic;
+  @apply font-brand font-extrabold not-italic uppercase;
 }
 .ui-title {
-  @apply text-3xl xl:text-5xl text-balance;
+  @apply text-3xl xl:text-[2.75rem] leading-[1.05] tracking-[-0.02em] text-balance;
 }
 
 [class*=ui-badge] {
-  @apply text-center px-2.5 py-0.5 rounded-md font-semibold
-  inline-block bg-secondary-200 text-secondary-900;
+  @apply text-center px-2.5 py-0.5 rounded-sm text-xs font-bold
+  uppercase tracking-wide inline-block bg-secondary text-white;
 }
 [class*=ui-badge-pill] {
   @apply text-sm leading-relaxed py-0 rounded-full;
@@ -71,7 +93,7 @@ a, button, button > *, [role=button], [role=button] > * {
 
 .ui-alert {
   @apply bg-warning-100 text-warning-800 border-warning-200
-  border text-base rounded px-4 py-3;
+  border text-base rounded-sm px-4 py-3;
 }
 
 [class*=ui-section] {
@@ -80,7 +102,7 @@ a, button, button > *, [role=button], [role=button] > * {
   xl:max-w-[min(80rem,calc(100vw-6rem))];
 }
 .ui-section {
-  @apply my-6 md:my-8;
+  @apply my-8 md:my-12;
 }
 .ui-section-slim {
   @apply my-3;

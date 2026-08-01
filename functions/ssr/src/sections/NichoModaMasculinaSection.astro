@@ -1,0 +1,141 @@
+---
+/*
+ * Seção de vitrine específica do nicho de moda masculina.
+ *
+ * Assim como a variante feminina, este nicho NÃO tem marca em
+ * `www.e-com.plus/src/config/brands.ts` nem página de segmento — a copy é
+ * proposta, não portada.
+ *
+ * O eixo é deliberadamente DIFERENTE do da loja feminina, e essa diferença é
+ * o ponto de ter as duas:
+ *
+ *   - Feminina (Alinhavo): descoberta. Navega por ocasião, o problema é achar
+ *     a peça certa e acertar a grade numa compra que muda a cada estação.
+ *   - Masculina (Prumo): repetição. O comprador já sabe o que veste, compra
+ *     por medida (colarinho 40, manga 62) e o que ele quer é repor o mesmo
+ *     item sem repetir a pesquisa.
+ *
+ * O bloco de recompra é uma aplicação direta do "repetir último pedido" que a
+ * auditoria de recursos (`planning/produto/planejamento/`) lista como parte do
+ * smart shelves da Atlas Parafusos — hoje construído sob medida numa loja só,
+ * marcado como PARCIAL, ainda não no template padrão.
+ *
+ * Registrada como `c:nicho-moda-masculina` em `_Sections.astro` porque o
+ * UnoCSS só varre `src/**`.
+ *
+ * ATENÇÃO: o seletor de medida e o bloco de recompra são maquete estática.
+ * Não filtram catálogo nem leem histórico de pedido.
+ */
+export type Props = { cmsPreview?: Record<string, unknown> };
+
+const caimentos = [
+  {
+    nome: 'Justo',
+    para: 'Quem tem ombro estreito e quer a peça colada ao corpo',
+    detalhe: 'Cintura marcada, manga afilada. Veste um número abaixo do usual.',
+  },
+  {
+    nome: 'Regular',
+    para: 'O caimento de referência da casa',
+    detalhe: 'Folga uniforme no tronco, sem sobra no ombro. Se estiver na '
+      + 'dúvida, é este.',
+  },
+  {
+    nome: 'Amplo',
+    para: 'Quem prefere conforto ou vai usar por cima',
+    detalhe: 'Corte reto, ombro caído de propósito. Veste um número acima do '
+      + 'usual.',
+  },
+];
+
+/* Amostra ilustrativa da régua de camisaria. Substituir pela real. */
+const medidas = [
+  { tam: '1', colarinho: '37', ombro: '43', manga: '60', peito: '100' },
+  { tam: '2', colarinho: '38', ombro: '44', manga: '61', peito: '106' },
+  { tam: '3', colarinho: '39', ombro: '45', manga: '62', peito: '112' },
+  { tam: '4', colarinho: '41', ombro: '47', manga: '64', peito: '118' },
+  { tam: '5', colarinho: '43', ombro: '49', manga: '65', peito: '124' },
+];
+---
+
+<section class="ui-section">
+  <div class="mx-auto max-w-screen-xl px-4">
+
+    <div class="mb-12">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-secondary">
+        Medida, não tamanho
+      </p>
+      <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+        "M" não quer dizer nada. Colarinho 39 quer.
+      </h2>
+      <p class="mt-3 max-w-2xl text-base-700">
+        Cada marca chama o mesmo corpo de um jeito. Aqui a peça é vendida pela
+        medida em centímetros — e o caimento vem declarado junto, porque o
+        mesmo número em corte justo e em corte amplo são duas roupas diferentes.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-base-300 text-xs uppercase tracking-wider text-base-600">
+              <th class="py-2 pr-4 font-semibold">Tam.</th>
+              <th class="py-2 pr-4 font-semibold">Colarinho (cm)</th>
+              <th class="py-2 pr-4 font-semibold">Ombro (cm)</th>
+              <th class="py-2 pr-4 font-semibold">Manga (cm)</th>
+              <th class="py-2 font-semibold">Peito (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {medidas.map(({ tam, colarinho, ombro, manga, peito }) => (
+              <tr class="border-b border-base-200">
+                <td class="py-2 pr-4 font-semibold text-base-900">{tam}</td>
+                <td class="py-2 pr-4 text-base-700">{colarinho}</td>
+                <td class="py-2 pr-4 text-base-700">{ombro}</td>
+                <td class="py-2 pr-4 text-base-700">{manga}</td>
+                <td class="py-2 text-base-700">{peito}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-base-500">
+        Demonstração de vitrine: a régua acima é ilustrativa e ainda não vem do
+        cadastro de produto.
+      </p>
+    </div>
+
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-base-900">Três caimentos, sem eufemismo</h3>
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {caimentos.map(({ nome, para, detalhe }) => (
+          <div class="border border-base-200 p-6">
+            <h4 class="text-lg font-bold text-base-900">{nome}</h4>
+            <p class="mt-1 text-xs uppercase tracking-wider text-secondary">{para}</p>
+            <p class="mt-3 text-sm leading-relaxed text-base-700">{detalhe}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col gap-6 bg-primary p-8 text-white md:flex-row
+      md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <h3 class="text-xl font-bold md:text-2xl">
+          Serviu uma vez? Repita o pedido em um clique.
+        </h3>
+        <p class="mt-2 text-white/90">
+          Camisa branca não muda de estação. Quando a sua gastar, o mesmo
+          modelo, no mesmo tamanho e no mesmo caimento está a um botão de
+          distância — sem refazer a pesquisa inteira.
+        </p>
+      </div>
+      <a
+        href="/app/account"
+        class="inline-block shrink-0 bg-secondary px-6 py-3 text-center
+        font-semibold text-white transition hover:bg-base-50 hover:text-primary"
+      >Ver meus pedidos</a>
+    </div>
+
+  </div>
+</section>

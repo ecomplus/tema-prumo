@@ -23,7 +23,8 @@
     "@cloudcommerce/firebase": "^2.61.3",
     "@cloudcommerce/ssr": "^2.61.3",
     "@headlessui/vue": "^1.7.23",
-    "micromark": "^4.0.2"
+    "micromark": "^4.0.2",
+    "@iconify-json/mingcute": "^1"
   },
   "devDependencies": {
     "@cloudcommerce/i18n": "^2.61.3",

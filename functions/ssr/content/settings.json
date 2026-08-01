@@ -1,10 +1,11 @@
 {
-  "domain": "demo.ecomplus.app",
-  "name": "e-com.plus demoStore",
-  "description": "e-com.plus é a plataforma de e-commerce API-first desenhada para modelos de negócio e experiências de compra únicas. Flexibilidade do código aberto com facilidade de SaaS para que você comece rápido, venda do seu jeito e escale sem limitações.",
-  "logo": "/img/uploads/logo.png",
-  "icon": "/img/uploads/ecom-icon.png",
-  "primaryColor": "#37003c",
+  "domain": "prumo.demo.ecomplus.app",
+  "name": "Prumo",
+  "description": "Alfaiataria e camisaria masculina vendidas por medida, não por P/M/G: colarinho, manga, ombro e cintura em centímetros, três caimentos declarados e recompra do mesmo item em um clique. Variante de vitrine da e-com.plus para o nicho de moda masculina.",
+  "logo": "/img/uploads/logo-prumo.png",
+  "icon": "/img/uploads/icon-prumo.png",
+  "primaryColor": "#3f4a35",
+  "secondaryColor": "#a8763e",
   "email": "",
   "phone": "",
   "address": "",
@@ -14,11 +15,11 @@
   "currency": "BRL",
   "currencySymbol": "R$",
   "countryCode": "BR",
-  "whatsapp": "(31) 9 8272-1558",
-  "instagram": "https://www.instagram.com/ecomclub/",
-  "facebook": "https://www.facebook.com/ecom.clubpage/",
+  "whatsapp": "",
+  "instagram": "",
+  "facebook": "",
   "twitter": "",
-  "youtube": "https://www.youtube.com/channel/UCBlIxK5JAub0E1EX_qHdzmA",
+  "youtube": "",
   "tiktok": "",
   "pinterest": "",
   "threads": "",
@@ -26,6 +27,10 @@
     {
       "title": "Fale conosco",
       "href": "/p/contato"
+    },
+    {
+      "title": "Trocas e devoluções",
+      "href": "/p/trocas"
     },
     {
       "title": "Privacidade e termos",
@@ -44,15 +49,15 @@
   "modules": {
     "list_payments": {
       "installments_option": {
-        "max_number": null,
-        "monthly_interest": null,
+        "max_number": 6,
+        "monthly_interest": 0,
         "min_installment": null
       },
       "discount_option": {
-        "label": null,
-        "apply_at": null,
-        "type": null,
-        "value": null
+        "label": "à vista no Pix",
+        "apply_at": "total",
+        "type": "percentage",
+        "value": 5
       },
       "loyalty_points_program": {
         "id": null,
@@ -62,7 +67,7 @@
       }
     },
     "calculate_shipping": {
-      "free_shipping_from_value": 200
+      "free_shipping_from_value": 349
     }
   }
 }

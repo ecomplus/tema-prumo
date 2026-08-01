@@ -1,40 +1,50 @@
 {
   "metatags": {
-    "ogImage": "",
+    "ogImage": "/img/uploads/hero-camisa-desk.jpg",
     "fbAppId": "",
     "twitterUsername": ""
   },
   "customCode": {
     "css": "",
-    "htmlHead": "",
+    "htmlHead": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap\">",
     "htmlBody": ""
   },
   "header": {
     "pitchBar": [
       {
-        "href": "/promotion",
-        "html": "Aproveite nossos descontos de até 50%!"
+        "href": "/p/medidas",
+        "html": "<b>Compre pela medida</b> <d-md>— colarinho, manga e cintura em cm</d-md>"
       },
       {
         "href": "",
-        "html": "<b>Frete grátis</b> <d-md>para todo Brasil</d-md> a partir de {free_shipping_from_value}"
+        "html": "<b>Frete grátis</b> <d-md>para todo o Brasil</d-md> a partir de {free_shipping_from_value}"
+      },
+      {
+        "href": "",
+        "html": "<b>5% off no Pix</b> <d-md>ou até 6x sem juros</d-md>"
       }
     ],
     "inlineMenuCategories": {
-      "featured": [],
-      "random": 7
+      "featured": [
+        "camisaria",
+        "alfaiataria-masculina"
+      ],
+      "random": 0
     },
     "isAlphabeticalSortSubmenu": false
   },
   "footer": {
     "categoriesList": {
       "isActive": true,
-      "title": "",
-      "slugs": []
+      "title": "Categorias",
+      "slugs": [
+        "camisaria",
+        "alfaiataria-masculina"
+      ]
     },
     "pagesList": {
       "isActive": true,
-      "title": "",
+      "title": "Ajuda",
       "links": []
     },
     "stamps": [

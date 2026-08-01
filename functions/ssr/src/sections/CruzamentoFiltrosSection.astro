@@ -1,0 +1,80 @@
+---
+/*
+ * Seção de cruzamento de filtros — variante prumo.
+ *
+ * A home não deve oferecer só um eixo de navegação, e sim o CRUZAMENTO de
+ * dois: intenção (caimento) e restrição (colarinho).
+ * Um eixo sozinho ainda devolve produto que não serve.
+ *
+ * Filtra o catálogo de verdade: a grade está cadastrada como especificação de
+ * produto e o parâmetro (`specifications.tamanho.value`) foi verificado direto na API. O valor
+ * vai em minúsculo, que é o que ela aceita.
+ */
+export type Props = { cmsPreview?: Record<string, unknown> };
+
+const linhas = [
+  {
+    "nome": "Justo",
+    "slug": "camisaria"
+  },
+  {
+    "nome": "Regular",
+    "slug": "camisaria"
+  },
+  {
+    "nome": "Amplo",
+    "slug": "camisaria"
+  }
+];
+const colunas: Array<[string, string]> = [["1 (37)","1 (37)"],["2 (38)","2 (38)"],["3 (39)","3 (39)"],["4 (41)","4 (41)"],["5 (43)","5 (43)"]];
+
+const url = (slug: string, valor: string) =>
+  `/s/${slug}?specifications.tamanho.value=${encodeURIComponent(valor.toLowerCase())}`;
+---
+
+<section class="ui-section">
+  <div class="mx-auto max-w-screen-xl px-4">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
+      Atalho
+    </p>
+    <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+      Já sabe o caimento e o seu colarinho?
+    </h2>
+    <p class="mt-3 max-w-xl text-sm text-base-600">
+      Cruze os dois e chegue direto no que serve.
+    </p>
+
+    <div class="mt-8 overflow-x-auto">
+      <table class="w-full min-w-[600px] border-collapse text-sm">
+        <thead>
+          <tr>
+            <th class="w-40 py-2 text-left text-xs font-semibold uppercase
+              tracking-wider text-base-500">Caimento</th>
+            {colunas.map(([rotulo]) => (
+              <th class="border-b border-base-200 px-1 py-2 text-center text-xs
+                font-semibold text-base-700">{rotulo}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map(({ nome, slug }) => (
+            <tr>
+              <th class="border-b border-base-200 py-1 pr-3 text-left text-sm
+                font-semibold text-base-900">{nome}</th>
+              {colunas.map(([rotulo, valor]) => (
+                <td class="border-b border-base-200 p-1 text-center">
+                  <a
+                    href={url(slug, valor)}
+                    class="block rounded px-2 py-2 text-xs text-base-600
+                    transition hover:bg-primary hover:text-white"
+                    aria-label={`${nome} — ${rotulo}`}
+                  >{rotulo}</a>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

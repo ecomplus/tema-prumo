@@ -1,92 +1,84 @@
+<!--
+  Rodapé — variante Prumo (moda masculina). Referência: Reserva.
+
+  Loden escuro com colunas separadas por régua superior e títulos em caixa
+  alta pesada. É o par do rodapé da loja feminina (Alinhavo): mesma família de
+  bloco escuro, mas lá a tipografia é minúscula e espaçada, aqui é densa e
+  bold — a mesma decisão que separa os dois cards de produto.
+-->
 <template>
-  <footer class="mt-auto w-screen border-t border-base-100 bg-base-50 py-2">
+  <footer class="mt-auto w-screen bg-base-900 pt-12 text-base-300">
     <div class="ui-section">
-      <div class="flex flex-wrap justify-between gap-y-5
-        border-b border-base-200 pb-7 sm:gap-x-10 lg:flex-nowrap">
-        <div class="shrink">
-          <slot name="logo" />
-          <div v-if="$settings.description" class="prose">
-            <p>{{ $settings.description }}</p>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div class="[&_img]:max-w-[160px] [&_img]:brightness-0 [&_img]:invert">
+            <slot name="logo" />
           </div>
-          <div class="flex gap-2 text-base-500">
+          <p v-if="$settings.description" class="mt-3 text-xs leading-relaxed">
+            {{ $settings.description }}
+          </p>
+          <div class="mt-3 flex gap-2 text-base-400">
             <span v-for="(href, network) in socialNetworks" :key="network">
-              <SocialNetworkLink
-                :network="network"
-                class="p-1 hover:text-primary"
-              >
+              <SocialNetworkLink :network="network" class="p-1 hover:text-secondary">
                 <template v-if="network === 'whatsapp'" #append>
-                  <span class="ml-1 text-sm text-base-600">
-                    {{ $settings.whatsapp }}
-                  </span>
+                  <span class="ml-1 text-xs">{{ $settings.whatsapp }}</span>
                 </template>
               </SocialNetworkLink>
             </span>
           </div>
-          <div v-if="$settings.phone" class="mt-3 text-base-700">
-            <ALink
-              v-if="$settings.phone"
-              :href="`tel:${$settings.phone.replace(/\D/g, '')}`"
-              class="hover:text-primary"
-            >
-              <i class="mr-0.5 i-phone"></i>
-              {{ $settings.phone }}
-            </ALink>
-          </div>
         </div>
-        <div
-          v-if="categories?.length"
-          class="basis-1/2 pr-2 sm:basis-auto sm:pr-0"
-        >
-          <div class="mb-2.5 text-lg font-medium">
+
+        <div v-if="categories?.length" class="border-t-2 border-secondary pt-3">
+          <h4 class="mb-3 font-brand text-sm font-extrabold uppercase
+            tracking-wide text-white">
             {{ categoriesColTitle || $t.i19categories }}
-          </div>
-          <ul
-            class="text-sm"
-            :class="categories.length > 6
-              ? 'grid md:grid-cols-2 gap-x-5 gap-y-1.5' : 'space-y-1.5'"
-          >
+          </h4>
+          <ul class="space-y-2 text-xs">
             <li v-for="({ name, slug }, i) in categories" :key="`c-${i}`">
-              <a
-                :href="`/${slug}`"
-                class="block text-base-600 ui-link md:truncate md:pb-0.5"
-              >
-                {{ name }}
-              </a>
+              <a :href="`/${slug}`" class="hover:text-white">{{ name }}</a>
             </li>
-            <li>
-              <a href="/s/" class="text-base-900 ui-link">
-                {{ $t.i19allProducts }}
-              </a>
+            <li><a href="/s/" class="text-white hover:underline">{{ $t.i19allProducts }}</a></li>
+          </ul>
+        </div>
+
+        <div v-if="pageLinks?.length" class="border-t-2 border-secondary pt-3">
+          <h4 class="mb-3 font-brand text-sm font-extrabold uppercase
+            tracking-wide text-white">
+            {{ pagesColTitle || $t.i19institutional }}
+          </h4>
+          <ul class="space-y-2 text-xs">
+            <li v-for="({ title, href }, i) in pageLinks" :key="`p-${i}`">
+              <ALink :href="href" class="hover:text-white">{{ title }}</ALink>
             </li>
           </ul>
         </div>
-        <div
-          v-if="pageLinks?.length"
-          class="basis-1/2 pl-2 sm:basis-auto sm:pl-0"
-        >
-          <div class="mb-2.5 text-lg font-medium">
-            {{ pagesColTitle || $t.i19institutional }}
+
+        <div class="border-t-2 border-secondary pt-3">
+          <h4 class="mb-3 font-brand text-sm font-extrabold uppercase
+            tracking-wide text-white">
+            Medidas
+          </h4>
+          <p class="text-xs leading-relaxed">
+            Colarinho, ombro e manga em centímetros na página de cada peça.
+            Meça uma que já serve e compare.
+          </p>
+          <a
+            href="/p/medidas"
+            class="mt-2 inline-block text-xs font-bold uppercase text-secondary
+            hover:underline"
+          >Guia de medidas</a>
+          <div v-if="$settings.phone" class="mt-3 text-xs">
+            <ALink
+              :href="`tel:${$settings.phone.replace(/\D/g, '')}`"
+              class="hover:text-white"
+            >{{ $settings.phone }}</ALink>
           </div>
-          <ul
-            class="text-sm"
-            :class="pageLinks.length > 8
-              ? 'grid gap-x-5 gap-y-1.5 md:grid-cols-2' : 'space-y-1.5'"
-          >
-            <li v-for="({ title, href }, i) in pageLinks" :key="`p-${i}`">
-              <ALink
-                :href="href"
-                class="block ui-link md:truncate md:pb-0.5"
-                :class="title === 'Blog'
-                  ? 'text-base-900 font-semibold' : 'text-base-600'"
-              >
-                {{ title }}
-              </ALink>
-            </li>
-          </ul>
         </div>
       </div>
     </div>
-    <FooterStamps :stamps="stamps" />
+    <div class="mt-10 border-t border-base-800">
+      <FooterStamps :stamps="stamps" />
+    </div>
   </footer>
 </template>
 
@@ -99,15 +91,9 @@ import FooterStamps from '~/components/FooterStamps.vue';
 
 export type Props = {
   stamps?: LayoutContent['footer']['stamps'];
-  categories?: Array<Partial<Categories> & {
-    name: string;
-    slug: string;
-  }>;
+  categories?: Array<Partial<Categories> & { name: string; slug: string }>;
   categoriesColTitle?: string;
-  pageLinks?: Array<{
-    title: string;
-    href: string;
-  }>;
+  pageLinks?: Array<{ title: string; href: string }>;
   pagesColTitle?: string;
 }
 defineProps<Props>();

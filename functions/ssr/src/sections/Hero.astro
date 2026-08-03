@@ -1,29 +1,90 @@
 ---
+/*
+  HERO DIVIDIDO — arquétipo de moda masculina (referência: Reserva).
+
+  Metade bloco de cor sólida com o texto, metade foto sangrada. Diferente do
+  Alinhavo, que também abandona o carrossel mas usa foto em coluna e fundo
+  branco: aqui o contraste é o recurso, o texto vive sobre cor chapada e a
+  foto não carrega texto nenhum.
+
+  As chamadas seguintes viram uma régua de três links abaixo do bloco — a
+  navegação por ocasião que esse varejo usa no lugar de banners rotativos.
+*/
 import type { InferCmsOutput } from '@@sf/content';
 import { pageHeroCmsFields, usePageHero } from '@@sf/layouts/use-page-main';
-import BannerPictures from '@@sf/components/BannerPictures.astro';
-import HeroSlider from '~/components/HeroSlider.vue';
 
 export const cmsFields = pageHeroCmsFields;
 
 type HeroContent = InferCmsOutput<typeof cmsFields>;
 const { routeContext } = Astro.locals;
 const heroSlider = (await usePageHero({ routeContext })).heroSlider satisfies HeroContent;
-const { slides = [], ...props } = heroSlider;
+const { slides = [] } = heroSlider;
+const principal = slides[0];
+const atalhos = slides.slice(1, 4);
 ---
 
-{slides.length > 0 && <>
-  <HeroSlider {...props} {slides} client:sf="lazy">
-    {slides[0] && <BannerPictures slot="picture-0" {...slides[0]} index={0} />}
-    {slides[1] && <BannerPictures slot="picture-1" {...slides[1]} index={1} />}
-    {slides[2] && <BannerPictures slot="picture-2" {...slides[2]} index={2} />}
-    {slides[3] && <BannerPictures slot="picture-3" {...slides[3]} index={3} />}
-    {slides[4] && <BannerPictures slot="picture-4" {...slides[4]} index={4} />}
-    {slides[5] && <BannerPictures slot="picture-5" {...slides[5]} index={5} />}
-    {slides[6] && <BannerPictures slot="picture-6" {...slides[6]} index={6} />}
-    {slides[7] && <BannerPictures slot="picture-7" {...slides[7]} index={7} />}
-    {slides[8] && <BannerPictures slot="picture-8" {...slides[8]} index={8} />}
-    {slides[9] && <BannerPictures slot="picture-9" {...slides[9]} index={9} />}
-    <!-- https://github.com/withastro/astro/issues/5066#issuecomment-1277998365 -->
-  </HeroSlider>
-</>}
+{principal && (
+  <section>
+    <div class="grid md:grid-cols-2">
+      {/* Ordem invertida no desktop: no mobile a foto vem primeiro, porque
+          abrir com um bloco de texto puro numa tela estreita é anticlímax. */}
+      <div class="order-2 flex items-center bg-base-900 px-6 py-12
+        md:order-1 md:px-12 lg:px-20 lg:py-20">
+        <div class="mx-auto w-full max-w-lg">
+          <p class="text-[0.6875rem] font-semibold uppercase
+            tracking-[0.2em] text-secondary">
+            Coleção de inverno
+          </p>
+          <h1 class="mt-5 font-brand text-4xl font-bold uppercase
+            leading-[0.95] text-white md:text-5xl lg:text-6xl">
+            {principal.title}
+          </h1>
+          {principal.subtitle && (
+            <p class="mt-5 text-base leading-relaxed text-base-300">
+              {principal.subtitle}
+            </p>
+          )}
+          {principal.buttonText && (
+            <a
+              href={principal.buttonLink || '/'}
+              class="mt-8 inline-block bg-white px-8 py-3.5 text-[0.8125rem]
+              font-bold uppercase tracking-[0.12em] text-base-900
+              no-underline transition hover:bg-secondary hover:text-white"
+            >
+              {principal.buttonText}
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="order-1 md:order-2">
+        <img
+          src={principal.img}
+          alt={principal.alt || principal.title || ''}
+          class="h-full max-h-[36rem] w-full object-cover md:max-h-none"
+          width="1200"
+          height="1400"
+        />
+      </div>
+    </div>
+
+    {atalhos.length > 0 && (
+      <div class="grid border-b border-base-200 md:grid-cols-3">
+        {atalhos.map((slide) => (
+          <a
+            href={slide.buttonLink || slide.href || '/'}
+            class="group border-t border-base-200 px-6 py-6 no-underline
+            transition hover:bg-base-100 md:border-e md:last:border-e-0"
+          >
+            <h2 class="text-[0.8125rem] font-bold uppercase tracking-[0.14em]
+              text-base-900 transition group-hover:text-primary">
+              {slide.title}
+            </h2>
+            {slide.subtitle && (
+              <p class="mt-1.5 text-sm text-base-500">{slide.subtitle}</p>
+            )}
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+)}

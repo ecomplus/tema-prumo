@@ -1,75 +1,70 @@
+<!--
+  Carrinho — variante Prumo (moda masculina).
+
+  Mesma familia do Alinhavo (moda, pouco ruido), mas com o contraste do tema:
+  cabecalho escuro, caixa alta, botao retangular cheio. A diferenca funcional
+  e a nota de tamanho — troca por numeracao e a duvida que trava a compra
+  neste nicho, e ela aparece antes de fechar o pedido.
+
+  A nota e estatica: nao ha politica de troca cadastrada nesta demo.
+-->
 <template>
   <aside class="flex h-screen flex-col bg-white">
-    <header class="z-10 flex items-center justify-end gap-3
-      px-6 py-4 shadow ring-1 ring-black/5">
-      <span class="text-right text-base font-medium text-base-600">
+    <header class="flex items-center justify-between bg-base-900 px-6 py-5">
+      <span class="font-brand text-sm font-bold uppercase tracking-[0.16em]
+        text-white">
         {{ $t.i19myShoppingCart }}
       </span>
-      <span class="min-w-12 text-right">
-        <span class="ui-badge-pill-lg">
-          {{ totalItems }}
-        </span>
-      </span>
+      <span class="text-xs font-bold text-secondary">{{ totalItems }}</span>
     </header>
-    <article class="grow overflow-y-auto bg-base-50">
-      <div v-if="freeShippingFromValue" class="text-center text-sm">
-        <div
-          v-if="freeShippingFromValue > shoppingCart.subtotal"
-          class="p-3 secondary-subtle"
-        >
+    <article class="grow overflow-y-auto">
+      <div v-if="freeShippingFromValue"
+        class="px-4 py-3 text-center text-xs uppercase tracking-[0.12em]
+        text-base-600">
+        <template v-if="freeShippingFromValue > shoppingCart.subtotal">
           {{ $t.i19add$1ToEarn.replace('$1',
             $money(freeShippingFromValue - shoppingCart.subtotal)) }}
           <strong class="lowercase">{{ $t.i19freeShipping }}</strong>
-        </div>
-        <div v-else class="bg-success-50 p-3 text-success-800">
-          <i class="mr-1 text-success-900 i-check"></i>
+        </template>
+        <template v-else>
           {{ $t.i19freeShippingFrom }} {{ $money(freeShippingFromValue) }}
-        </div>
+        </template>
       </div>
-      <ul class="flex flex-col-reverse px-4 pb-2 pt-4">
-        <li v-for="(item, i) in shoppingCart.items" :key="item._id || i">
-          <CartItem :item="item" class="mb-3" />
+      <ul class="flex flex-col-reverse px-5 pb-2">
+        <li
+          v-for="(item, i) in shoppingCart.items"
+          :key="item._id || i"
+          class="border-b border-base-100 last:border-b-0"
+        >
+          <CartItem :item="item" class="py-4" />
         </li>
       </ul>
     </article>
-    <footer class="z-10 px-5 pb-3 pt-4 ring-2 ring-black/5">
-      <div class="grid grid-cols-5 items-center gap-3 text-right">
-        <div class="col-span-2">
+    <footer class="border-t border-base-200 px-6 pb-4 pt-5">
+      <div class="flex items-baseline justify-between">
+        <span class="text-[0.6875rem] font-semibold uppercase
+          tracking-[0.16em] text-base-500">
           {{ $t.i19subtotal }}
-        </div>
-        <Prices :price="shoppingCart.subtotal" class="col-span-3 text-lg" />
+        </span>
+        <Prices :price="shoppingCart.subtotal" class="text-xl font-bold" />
       </div>
-      <div v-if="!hasShippingCalculator" class="my-2.5 text-right">
-        <a
-          href="#"
-          class="text-base-700 decoration-base-300 ui-link"
-          @click.prevent.stop="hasShippingCalculator = true"
-        >
-          {{ $t.i19calculateShipping }}
-          <i class="ml-1 text-base-500 i-truck"></i>
-        </a>
-      </div>
-      <Fade slide="down">
-        <ShippingCalculator
-          v-if="hasShippingCalculator"
-          :shipped-items="shoppingCart.items"
-          class="my-2.5 flex flex-wrap justify-end"
-          can-auto-submit
-        />
-      </Fade>
+      <p class="mt-2 text-xs text-base-500">
+        Trocou de numeração? A primeira troca é gratuita.
+      </p>
       <CheckoutLink
         to="checkout"
-        class="my-2.5 w-full text-right ui-btn-lg ui-btn-primary"
+        class="mt-4 block w-full bg-base-900 py-4 text-center text-xs font-bold
+        uppercase tracking-[0.16em] text-white no-underline transition
+        hover:bg-primary"
       >
-        <i class="mr-2 i-check"></i>
         {{ $t.i19checkout }}
       </CheckoutLink>
       <a
         href="#"
         @click.prevent="emit('close')"
-        class="text-sm text-base-500 ui-link hover:text-base-700"
+        class="mt-3 block text-center text-[0.6875rem] uppercase
+        tracking-[0.14em] text-base-500 ui-link"
       >
-        <i class="mr-1 rotate-180 i-arrow-right"></i>
         {{ $t.i19continueShopping }}
       </a>
     </footer>
@@ -82,8 +77,6 @@ import { shoppingCart, totalItems } from '@@sf/state/shopping-cart';
 import CheckoutLink from '@@sf/components/CheckoutLink.vue';
 import Prices from '~/components/Prices.vue';
 import CartItem from '~/components/CartItem.vue';
-import ShippingCalculator from '~/components/ShippingCalculator.vue';
 
 const emit = defineEmits(['close']);
-const hasShippingCalculator = ref(false);
 </script>

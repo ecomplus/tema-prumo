@@ -9,7 +9,7 @@
   >
     <div class="mx-auto flex w-screen grid-flow-col
       grid-cols-3 items-center justify-between px-1 sm:pl-2 sm:pr-2.5 md:grid
-      lg:w-[calc(100vw-1rem)] lg:auto-cols-max lg:grid-cols-none lg:px-1
+      lg:!flex lg:w-[calc(100vw-1rem)] lg:px-1
       xl:max-w-[82rem] 2xl:max-w-[85rem]">
       <div class="basis-1/4 lg:hidden">
         <button
@@ -24,12 +24,28 @@
           ></i>
         </button>
       </div>
-      <slot name="logo" />
-      <ShopHeaderMenu
-        v-if="!isMobile"
-        v-bind="{ inlineMenuTrees }"
-        class="hidden lg:block"
-      />
+      <!--
+        MENU COLADO NO LOGO — arquétipo do vestuário masculino.
+
+        Nos outros temas o menu ocupa o centro ou uma faixa própria. Aqui ele
+        anda junto do logo, encostado à esquerda, deixando o resto da linha
+        vazio. É a leitura de marca de moda masculina (Reserva e similares):
+        pouca coisa, muito respiro, tipografia pequena em caixa alta.
+
+        O `lg:!flex` é necessário porque o container vira grid de colunas
+        max-content no desktop; em grid este agrupamento não se comporta como
+        um bloco só.
+      -->
+      <div class="flex items-center gap-8 lg:gap-10">
+        <slot name="logo" />
+        <ShopHeaderMenu
+          v-if="!isMobile"
+          v-bind="{ inlineMenuTrees }"
+          class="hidden lg:block
+          [&_h3]:text-[0.6875rem] [&_h3]:font-semibold [&_h3]:uppercase
+          [&_h3]:tracking-[0.16em] [&_ul]:gap-7"
+        />
+      </div>
       <div class="flex basis-1/4
         items-center justify-end gap-3 px-2 text-base-800 lg:gap-4">
         <form action="/s" method="get" class="relative">

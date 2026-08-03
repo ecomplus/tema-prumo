@@ -12,7 +12,7 @@
       <Fade>
         <PopoverPanel
           v-slot="{ close }"
-          class="absolute left-1/2 top-3 z-50 -translate-x-1/2 !transform
+          class="absolute left-0 top-3 z-50 max-w-[calc(100vw-2rem)] !transform
           rounded bg-white px-6 py-4 text-base text-base-700 shadow"
           :class="countMenuCols === 1 ? 'w-60'
             : countMenuCols === 2

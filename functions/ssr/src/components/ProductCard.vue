@@ -11,10 +11,14 @@
   escolher. Os tamanhos aparecem aqui e o produto entra no carrinho com a
   variação certa.
 
-  A busca NÃO devolve as variações — `search/v1` traz só `has_variations`. Por
-  isso a grade é carregada sob demanda, na primeira intenção (hover, foco ou
-  toque), e não no carregamento da vitrine: com 12 cards por tela, buscar tudo
-  de entrada seriam 12 requisições para uma informação que talvez ninguém use.
+  A busca NÃO devolve as variações — `search/v1` traz só `has_variations`. A
+  primeira versão carregava a grade no hover, e isso furava o próprio objetivo:
+  no celular não existe hover, e o atalho virava um toque a mais.
+
+  Agora a grade aparece de saída, e o custo é resolvido juntando os pedidos: os
+  cards enfileiram os ids num buffer de módulo e um `useDebounceFn` dispara UMA
+  requisição para a prateleira inteira. É o mesmo padrão que o
+  `use-product-card` do pacote usa para revalidar estoque.
 -->
 <template>
   <article
@@ -132,12 +136,12 @@
 
 <script setup lang="ts">
 import { useElementHover } from '@vueuse/core';
-import api from '@cloudcommerce/api';
 import {
   type Props as UseProductCardProps,
   useProductCard,
 } from '@@sf/composables/use-product-card';
 import { isMobile } from '@@sf/sf-lib';
+import { pedirGrade } from '~/state/grade-variacoes';
 import Prices from '~/components/Prices.vue';
 
 export type Props = UseProductCardProps & {
@@ -170,7 +174,6 @@ type Opcao = { _id: string; rotulo: string; quantity: number };
 const grade = ref<Opcao[]>([]);
 const escolhida = ref<string | null>(null);
 const carregandoGrade = ref(false);
-let jaBuscou = false;
 
 /*
  * O rótulo sai de `specifications.size` da variação. O nome completo não serve:
@@ -184,23 +187,21 @@ const rotuloDe = (v: any): string => {
 };
 
 const carregarGrade = async () => {
-  if (jaBuscou || !hasVariations.value) return;
-  jaBuscou = true;
+  if (!hasVariations.value || grade.value.length) return;
   carregandoGrade.value = true;
   try {
-    const { data } = await api.get(`products/${product._id}` as any);
-    grade.value = ((data as any).variations || []).map((v: any) => ({
+    grade.value = (await pedirGrade(product._id as string)).map((v: any) => ({
       _id: v._id,
       rotulo: rotuloDe(v),
       quantity: v.quantity ?? 0,
     }));
   } catch (err) {
     console.error(err);
-    /* Deixa tentar de novo: falha de rede não deve travar a grade para sempre. */
-    jaBuscou = false;
   }
   carregandoGrade.value = false;
 };
+
+onMounted(carregarGrade);
 
 const comprar = () => {
   if (!escolhida.value) return;

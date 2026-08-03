@@ -27,6 +27,30 @@
         "subtitle": "Mesmo modelo, mesmo tamanho, mesmo caimento — sem refazer a pesquisa inteira todo ano.",
         "buttonLink": "/app/account",
         "buttonText": "Meus pedidos"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "",
+        "mobileImg": "",
+        "alt": "",
+        "href": "",
+        "title": "A grade inteira na vitrine",
+        "subtitle": "Do 1 (37) ao 5 (43), direto no card. Sem abrir a ficha para descobrir se o seu número tem.",
+        "buttonLink": "/s?q=camisa",
+        "buttonText": "Ver camisas"
+      },
+      {
+        "startsAt": "",
+        "endsAt": "",
+        "img": "",
+        "mobileImg": "",
+        "alt": "",
+        "href": "",
+        "title": "Três básicas por menos",
+        "subtitle": "Kit de camisaria em tecidos diferentes, 15% abaixo das peças avulsas.",
+        "buttonLink": "/kit-camisaria-tres-basicas",
+        "buttonText": "Ver o kit"
       }
     ]
   },

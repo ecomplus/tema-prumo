@@ -8,11 +8,11 @@
     <ALink
       :href="href"
       :class="hasHeader
-        ? 'sm:order-last sm:block sm:h-full'
-          + ' sm:[&>*]:block sm:[&>*]:h-full'
-          + ' sm:[&_picture]:block sm:[&_picture]:h-full'
-          + ' [&_img]:max-w-full sm:[&_img]:max-w-none [&_img]:aspect-video'
-          + ' sm:[&_img]:aspect-auto sm:[&_img]:h-full sm:[&_img]:w-full'
+        ? 'sm:order-last sm:relative sm:block sm:h-full sm:overflow-hidden'
+          + ' [&_img]:max-w-full sm:[&_img]:max-w-none'
+          + ' [&_img]:aspect-video sm:[&_img]:aspect-auto'
+          + ' sm:[&_img]:absolute sm:[&_img]:inset-0'
+          + ' sm:[&_img]:h-full sm:[&_img]:w-full'
           + ' [&_img]:object-cover'
         : '[&_img]:max-w-full'"
     >

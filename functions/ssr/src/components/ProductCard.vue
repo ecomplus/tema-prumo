@@ -21,14 +21,22 @@
   `use-product-card` do pacote usa para revalidar estoque.
 -->
 <template>
+  <!--
+    `flex flex-col` no article e `grow` no link, e não `h-full` nos dois.
+
+    Com `h-full` no link ele ocupava a altura inteira do card e a linha de
+    compra ficava PARA FORA do article — que por sua vez vive num carrossel com
+    `overflow-y: hidden`. A grade renderizava e era recortada: existia no DOM,
+    31px abaixo do fim da lista, e não aparecia na tela.
+  -->
   <article
     ref="card"
     :data-sku="product.sku"
-    class="group relative mx-auto h-full max-w-[350px] py-2"
+    class="group relative mx-auto flex h-full max-w-[350px] flex-col py-2"
     @mouseenter="carregarGrade"
     @focusin="carregarGrade"
   >
-    <ALink :href="link" class="flex h-full flex-col">
+    <ALink :href="link" class="flex grow flex-col">
       <div class="relative overflow-hidden bg-base-200">
         <span v-if="images?.length" class="text-xs text-opacity-70">
           <AImg

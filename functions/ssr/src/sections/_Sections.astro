@@ -11,6 +11,7 @@ import ProductShelfSection from '~/sections/ProductShelfSection.astro';
 import ProductDetailsSection from '~/sections/ProductDetailsSection.astro';
 import SearchShowcaseSection from '~/sections/SearchShowcaseSection.astro';
 import CruzamentoFiltrosSection from '~/sections/CruzamentoFiltrosSection.astro';
+import KitProntoSection from '~/sections/KitProntoSection.astro';
 import NichoModaMasculinaSection from '~/sections/NichoModaMasculinaSection.astro';
 
 const { routeContext } = Astro.locals;
@@ -60,6 +61,8 @@ cause route resource is required to define sections from content. */
         return <ProductDetailsSection {...props} />;
       case 'c:cruzamento-filtros':
         return <CruzamentoFiltrosSection {...props} />;
+      case 'c:kit-pronto':
+        return <KitProntoSection {...props} />;
       case 'c:foo':
         return <div data-foo={props.foo}></div>;
       case 'c:nicho-moda-masculina':

@@ -5,12 +5,24 @@
   com régua superior marcando o bloco de texto, nome em CAIXA ALTA pesada e
   botão de comprar visível no hover. O comprador masculino repõe item conhecido
   — o atalho de compra faz sentido aqui e não faz na descoberta feminina.
+
+  GRADE NA VITRINE. É a diferença deste card para os outros nove: quem recompra
+  camisa básica já sabe o número do colarinho e não vai abrir a ficha para
+  escolher. Os tamanhos aparecem aqui e o produto entra no carrinho com a
+  variação certa.
+
+  A busca NÃO devolve as variações — `search/v1` traz só `has_variations`. Por
+  isso a grade é carregada sob demanda, na primeira intenção (hover, foco ou
+  toque), e não no carregamento da vitrine: com 12 cards por tela, buscar tudo
+  de entrada seriam 12 requisições para uma informação que talvez ninguém use.
 -->
 <template>
   <article
     ref="card"
     :data-sku="product.sku"
     class="group relative mx-auto h-full max-w-[350px] py-2"
+    @mouseenter="carregarGrade"
+    @focusin="carregarGrade"
   >
     <ALink :href="link" class="flex h-full flex-col">
       <div class="relative overflow-hidden bg-base-200">
@@ -60,21 +72,67 @@
         <div v-if="isFailedToCart" class="pt-1 text-sm text-warning-800">
           {{ $t.i19someItemIsUnavailable }}
         </div>
-        <button
-          v-if="isActive && !hasVariations && !isFailedToCart"
-          class=":uno: mt-3 hidden w-full opacity-0 transition
-          ui-btn-sm ui-btn-primary group-hover:opacity-100 md:block"
-          @click.stop.prevent="loadToCart(1)"
-        >
-          {{ $t.i19addToCart }}
-        </button>
       </div>
     </ALink>
+
+    <!--
+      Fora do ALink: botão dentro de <a> é conteúdo interativo aninhado, e o
+      clique na grade navegaria em vez de selecionar.
+    -->
+    <div v-if="isActive && !isFailedToCart" class="mt-3">
+      <template v-if="hasVariations">
+        <button
+          v-if="!grade.length"
+          class=":uno: w-full border border-base-300 py-1.5 text-xs
+          font-semibold uppercase tracking-wide text-base-700 transition
+          hover:border-base-900 hover:text-base-900"
+          :disabled="carregandoGrade"
+          @click.stop.prevent="carregarGrade"
+        >
+          {{ carregandoGrade ? '…' : 'Escolher tamanho' }}
+        </button>
+
+        <template v-else>
+          <ul class="flex flex-wrap gap-1">
+            <li v-for="v in grade" :key="v._id">
+              <button
+                class=":uno: min-w-9 border px-2 py-1 text-xs font-semibold
+                transition"
+                :class="v._id === escolhida
+                  ? 'border-base-900 bg-base-900 text-white'
+                  : 'border-base-300 text-base-700 hover:border-base-900'"
+                :disabled="!v.quantity"
+                :aria-pressed="v._id === escolhida"
+                @click.stop.prevent="escolhida = v._id"
+              >{{ v.rotulo }}</button>
+            </li>
+          </ul>
+          <button
+            class=":uno: mt-2 w-full ui-btn-sm ui-btn-primary
+            disabled:opacity-50"
+            :disabled="!escolhida"
+            @click.stop.prevent="comprar"
+          >
+            {{ escolhida ? $t.i19addToCart : 'Escolha o tamanho' }}
+          </button>
+        </template>
+      </template>
+
+      <button
+        v-else
+        class=":uno: hidden w-full opacity-0 transition ui-btn-sm
+        ui-btn-primary group-hover:opacity-100 md:block"
+        @click.stop.prevent="loadToCart(1)"
+      >
+        {{ $t.i19addToCart }}
+      </button>
+    </div>
   </article>
 </template>
 
 <script setup lang="ts">
 import { useElementHover } from '@vueuse/core';
+import api from '@cloudcommerce/api';
 import {
   type Props as UseProductCardProps,
   useProductCard,
@@ -107,4 +165,45 @@ const unwatch = watch(isHovered, () => {
   wasHoveredOnce.value = true;
   unwatch();
 });
+
+type Opcao = { _id: string; rotulo: string; quantity: number };
+const grade = ref<Opcao[]>([]);
+const escolhida = ref<string | null>(null);
+const carregandoGrade = ref(false);
+let jaBuscou = false;
+
+/*
+ * O rótulo sai de `specifications.size` da variação. O nome completo não serve:
+ * vem como "Camisa Slim Fit Branca / 2 (38)" e não cabe num chip.
+ */
+const rotuloDe = (v: any): string => {
+  const spec = v.specifications?.size?.[0];
+  if (spec?.text) return spec.text;
+  const nome: string = v.name || '';
+  return nome.includes('/') ? nome.split('/').pop()!.trim() : nome;
+};
+
+const carregarGrade = async () => {
+  if (jaBuscou || !hasVariations.value) return;
+  jaBuscou = true;
+  carregandoGrade.value = true;
+  try {
+    const { data } = await api.get(`products/${product._id}` as any);
+    grade.value = ((data as any).variations || []).map((v: any) => ({
+      _id: v._id,
+      rotulo: rotuloDe(v),
+      quantity: v.quantity ?? 0,
+    }));
+  } catch (err) {
+    console.error(err);
+    /* Deixa tentar de novo: falha de rede não deve travar a grade para sempre. */
+    jaBuscou = false;
+  }
+  carregandoGrade.value = false;
+};
+
+const comprar = () => {
+  if (!escolhida.value) return;
+  loadToCart(1, { variationId: escolhida.value });
+};
 </script>

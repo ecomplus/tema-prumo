@@ -1,20 +1,26 @@
 <template>
   <div
     class="mx-auto overflow-x-hidden"
-    :class="hasHeader ? 'grid grid-cols-1 sm:grid-cols-2 items-center' : null"
+    :class="hasHeader
+      ? 'grid grid-cols-1 sm:grid-cols-2 items-center sm:items-stretch'
+      : null"
   >
     <ALink
       :href="href"
       :class="hasHeader
-        ? 'sm:order-last [&_img]:max-w-full sm:[&_img]:max-w-none'
-          + ' [&_img]:aspect-video sm:[&_img]:aspect-[2.5] [&_img]:object-cover'
+        ? 'sm:order-last sm:block sm:h-full'
+          + ' sm:[&>*]:block sm:[&>*]:h-full'
+          + ' sm:[&_picture]:block sm:[&_picture]:h-full'
+          + ' [&_img]:max-w-full sm:[&_img]:max-w-none [&_img]:aspect-video'
+          + ' sm:[&_img]:aspect-auto sm:[&_img]:h-full sm:[&_img]:w-full'
+          + ' [&_img]:object-cover'
         : '[&_img]:max-w-full'"
     >
       <slot name="picture" />
     </ALink>
     <div
       v-if="hasHeader"
-      class="mb-3 p-12 sm:mb-0 xl:ps-32"
+      class="mb-3 p-12 sm:mb-0 sm:flex sm:flex-col sm:justify-center xl:ps-32"
     >
       <Component
         v-if="parsedTitle"

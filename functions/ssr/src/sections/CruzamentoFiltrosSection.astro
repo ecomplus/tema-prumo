@@ -46,16 +46,9 @@ const url = (slug: string, valor: string) =>
 
     <div class="mt-8 overflow-x-auto">
       <table class="w-full min-w-[600px] border-collapse text-sm">
-        <thead>
-          <tr>
-            <th class="w-40 py-2 text-left text-xs font-semibold uppercase
-              tracking-wider text-base-500">Caimento</th>
-            {colunas.map(([rotulo]) => (
-              <th class="border-b border-base-200 px-1 py-2 text-center text-xs
-                font-semibold text-base-700">{rotulo}</th>
-            ))}
-          </tr>
-        </thead>
+        <caption class="sr-only">
+          Atalhos de busca. Já sabe o caimento e o seu colarinho?
+        </caption>
         <tbody>
           {linhas.map(({ nome, slug }) => (
             <tr>

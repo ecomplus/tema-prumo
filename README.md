@@ -78,6 +78,69 @@ renderizam normalmente.
 - Se a hipótese avançar, vale criar a marca em `brands.ts` e a rota
   `/demo/prumo` no site, como já existe para as três primeiras variantes.
 
+## Como atualizar a base da plataforma
+
+Este repositório é uma **casca fina**. O storefront, os componentes e a lógica
+de loja moram nos pacotes `@cloudcommerce/*`, não aqui. Atualizar o tema para
+uma versão nova da plataforma **não** é fazer merge com o starter
+[`ecomplus/store`](https://github.com/ecomplus/store) — é subir a versão das
+dependências, exatamente como as lojas em produção fazem: a
+[tiasonia](https://www.tiasonia.com.br) tem mais de 260 commits `Update to v`
+no próprio repositório e nenhum merge com o starter.
+
+Todos os pacotes `@cloudcommerce/*` andam na mesma versão, na raiz e em cada
+grupo de functions (`ssr`, `many`, `with-apps`):
+
+```bash
+# 1. ver a versão mais recente e o changelog
+npm view @cloudcommerce/cli version
+# https://github.com/ecomplus/cloud-commerce/releases
+
+V=2.61.4   # troque pela versão alvo
+
+# 2. raiz
+npm i -D @cloudcommerce/cli@$V @cloudcommerce/eslint@$V
+
+# 3. cada grupo de functions
+(cd functions/ssr && npm i \
+  @cloudcommerce/api@$V @cloudcommerce/firebase@$V @cloudcommerce/ssr@$V \
+  @cloudcommerce/i18n@$V @cloudcommerce/storefront@$V @cloudcommerce/types@$V)
+(cd functions/many && npm i \
+  @cloudcommerce/feeds@$V @cloudcommerce/firebase@$V @cloudcommerce/passport@$V)
+(cd functions/with-apps && npm i \
+  @cloudcommerce/events@$V @cloudcommerce/firebase@$V @cloudcommerce/modules@$V)
+
+# 4. validar antes de commitar
+npm run build
+
+# 5. commitar no padrão das lojas em produção
+git commit -am "Update to v$V"
+```
+
+Se o build quebrar depois de atualizar, a correção pertence ao
+[`cloud-commerce`](https://github.com/ecomplus/cloud-commerce), não a este
+repositório. Aqui só entra o que é **do tema**: `functions/ssr/src/`,
+`functions/ssr/content/` e `functions/ssr/public/`.
+
+## Este repositório é um template
+
+Use **"Use this template"** no GitHub para começar uma loja a partir deste tema.
+O repositório gerado é independente: não existe upstream para puxar, e a
+manutenção segue o fluxo de versão acima.
+
+Antes de ir ao ar, troque o que é placeholder:
+
+- `functions/ssr/content/settings.json` — nome, domínio, logo, cores, contato
+- `functions/ssr/public/img/uploads/` — logo, ícone e banners (as fotos atuais
+  vêm do Unsplash; créditos em `CREDITOS.md`)
+- `functions/ssr/content/extra-pages/` — contato, trocas e termos
+- `functions/ssr/public/robots.txt` — hoje bloqueia tudo, porque a demo é
+  `noindex`
+- `functions/*/config.json` — `storeId` e projeto Firebase (`npm run setup`)
+
+> **Demo publicada:** [tema-prumo.web.app](https://tema-prumo.web.app) — `noindex`, com
+> catálogo compartilhado de demonstração.
+
 ---
 
 Documentação do starter: [SETUP.pt-BR.md](./SETUP.pt-BR.md) ·

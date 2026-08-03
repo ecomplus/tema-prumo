@@ -1,4 +1,18 @@
 ---
+/*
+ * `client:sf="lazy"` e não `lazy,interaction`.
+ *
+ * Com `interaction` a vitrine só hidrata quando alguém clica nela, e o
+ * ProductCard deste tema precisa estar vivo antes disso — é ele que busca a
+ * grade de tamanhos e a desenha no card. Sem hidratar, o `onMounted` nunca
+ * roda e a grade nunca aparece, nem no hover: foi exatamente o que acontecia.
+ *
+ * O custo é hidratar as vitrines quando a aba fica ociosa em vez de esperar o
+ * clique. É o preço de ter a grade na prateleira, que é o ponto deste tema.
+ *
+ * O comentário fica AQUI, no frontmatter, e não no template: comentário HTML
+ * dentro do `.astro` é renderizado na página.
+ */
 import type { CmsFields, InferCmsOutput } from '@@sf/content';
 import { productShelfCmsFields } from '@@sf/composables/use-product-shelf';
 import ProductShelf from '~/components/ProductShelf.vue';
@@ -16,4 +30,4 @@ export type Props = InferCmsOutput<typeof cmsFields> & {
 };
 ---
 
-<ProductShelf {...Astro.props} client:sf="lazy,interaction" />
+<ProductShelf {...Astro.props} client:sf="lazy" />

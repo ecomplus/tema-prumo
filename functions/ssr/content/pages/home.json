@@ -13,7 +13,7 @@
         "href": "",
         "title": "A camisa que serve não é sorte. É medida.",
         "subtitle": "Colarinho, ombro e manga em centímetros na página de cada peça — e três caimentos declarados sem eufemismo.",
-        "buttonLink": "/s/camisaria",
+        "buttonLink": "/camisaria",
         "buttonText": "Ver camisaria"
       },
       {
@@ -37,7 +37,7 @@
         "href": "",
         "title": "A grade inteira na vitrine",
         "subtitle": "Do 1 (37) ao 5 (43), direto no card. Sem abrir a ficha para descobrir se o seu número tem.",
-        "buttonLink": "/s?q=camisa",
+        "buttonLink": "/camisaria",
         "buttonText": "Ver camisas"
       },
       {
@@ -56,6 +56,36 @@
   },
   "sections": [
     {
+      "type": "c:categorias",
+      "title": "Monte de cima para baixo",
+      "items": [
+        {
+          "title": "Camisa social",
+          "subtitle": "Para usar com terno",
+          "href": "/camisaria?f%5Cspecifications.tipo.value=social",
+          "img": "/img/uploads/cat-camisaria-03.jpg"
+        },
+        {
+          "title": "Camisa casual",
+          "subtitle": "Linho, jeans e flanela",
+          "href": "/camisaria?f%5Cspecifications.tipo.value=casual",
+          "img": "/img/uploads/banner-camisaria.jpg"
+        },
+        {
+          "title": "Terno e colete",
+          "subtitle": "Slim e regular",
+          "href": "/alfaiataria-masculina?f%5Cspecifications.tipo.value=terno",
+          "img": "/img/uploads/cat-alfaiataria-masculina-06.jpg"
+        },
+        {
+          "title": "Calças",
+          "subtitle": "Sarja, linho e lã fria",
+          "href": "/alfaiataria-masculina?f%5Cspecifications.tipo.value=calca",
+          "img": "/img/uploads/cat-alfaiataria-masculina-08.jpg"
+        }
+      ]
+    },
+    {
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef324043b535fb404811:categories:Camisaria:/camisaria",
       "sort": "-sales",
@@ -64,6 +94,31 @@
       "isShuffle": false,
       "limit": 12,
       "page": 1
+    },
+    {
+      "type": "c:beneficios",
+      "items": [
+        {
+          "title": "Medida em centímetros",
+          "subtitle": "Colarinho, tórax e manga",
+          "icon": "ruler"
+        },
+        {
+          "title": "Troca de tamanho",
+          "subtitle": "Primeira por nossa conta",
+          "icon": "refresh-2"
+        },
+        {
+          "title": "{parcelas} sem juros",
+          "subtitle": "Ou {pix} no Pix",
+          "icon": "bank-card"
+        },
+        {
+          "title": "Frete grátis",
+          "subtitle": "Acima de {frete}",
+          "icon": "truck"
+        }
+      ]
     },
     {
       "type": "c:kit-pronto"
@@ -80,14 +135,14 @@
         {
           "img": "/img/uploads/banner-camisaria.jpg",
           "alt": "Camisa social azul de botões em close",
-          "href": "/s/camisaria",
+          "href": "/camisaria",
           "title": "Camisaria",
           "subtitle": "Do colarinho 37 ao 43"
         },
         {
           "img": "/img/uploads/banner-alfaiataria.jpg",
           "alt": "Arara com casacos e camisas em tons terrosos, contra parede branca",
-          "href": "/s/alfaiataria",
+          "href": "/alfaiataria-masculina",
           "title": "Alfaiataria",
           "subtitle": "Peças estruturadas, três caimentos"
         },
@@ -114,7 +169,7 @@
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef324043b535fb404811:categories:Camisaria:/camisaria",
       "sort": "-price_discount",
-      "title": "Últimas peças por tamanho",
+      "title": "Com desconto",
       "isHeadless": false,
       "isShuffle": false,
       "limit": 8,

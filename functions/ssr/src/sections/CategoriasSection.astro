@@ -1,0 +1,88 @@
+---
+/*
+  ATALHOS VISUAIS — variante Prumo (moda masculina).
+
+  Todo líder de mercado abre a home com o departamento ILUSTRADO logo abaixo
+  do hero (referência: Reserva e Aramis). Até aqui este tema só tinha o menu de
+  texto, e quem rolava a página não descobria o tamanho do catálogo.
+
+  Faixa escura e contínua, sem respiro entre as fotos: lê como uma vitrine
+  só, no oposto dos cards soltos da variante feminina.
+
+  Os links são categoria ou categoria + especificação, no formato que a vitrine
+  de busca lê da URL (`?f%5Cspecifications.<chave>.value=`). Nunca `/s/<termo>`:
+  essa rota não existe no build estático e cai na página de erro.
+*/
+import type { CmsFields, InferCmsOutput } from '@@sf/content';
+import Picture from '@@sf/components/Picture.astro';
+
+export const cmsFields = ({
+  title: {
+    widget: 'string',
+    label: { pt: 'Título', en: 'Title' },
+  },
+  items: {
+    widget: 'list',
+    label: { pt: 'Atalhos', en: 'Shortcuts' },
+    summary: '{{fields.title}}',
+    fields: {
+      title: {
+        widget: 'string',
+        label: { pt: 'Nome', en: 'Name' },
+      },
+      subtitle: {
+        widget: 'string',
+        label: { pt: 'Apoio', en: 'Support text' },
+      },
+      href: {
+        widget: 'string',
+        label: { pt: 'Link', en: 'Link' },
+      },
+      img: {
+        widget: 'image',
+        label: { pt: 'Foto', en: 'Photo' },
+      },
+    },
+  },
+}) as const satisfies CmsFields;
+
+export type Props = InferCmsOutput<typeof cmsFields>;
+const { title = 'Monte de cima para baixo', items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="ui-section">
+    <h2 class="mb-5 text-2xl text-base-900 ui-text-brand md:text-3xl">
+      {title}
+    </h2>
+    <ul class="grid grid-cols-2 gap-px bg-base-900 md:grid-cols-4">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href || '/s'}
+            class="group relative block overflow-hidden bg-base-900 no-underline"
+          >
+            <Picture
+              src={item.img}
+              alt=""
+              widths={[200, 400, 640]}
+              sizes="(min-width: 768px) 25vw, 50vw"
+              loading="lazy"
+              class="aspect-[4/5] w-full object-cover opacity-80 transition duration-500
+              group-hover:opacity-100"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80
+            to-transparent px-4 pb-4 pt-14">
+              <h3 class="font-brand text-lg font-extrabold uppercase tracking-wide text-white">
+                {item.title}
+              </h3>
+              {item.subtitle && (
+                <p class="mt-0.5 text-xs text-white/80">{item.subtitle}</p>
+              )}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

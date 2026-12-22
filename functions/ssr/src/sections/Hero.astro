@@ -29,13 +29,9 @@ const atalhos = slides.slice(1, 4);
       {/* Ordem invertida no desktop: no mobile a foto vem primeiro, porque
           abrir com um bloco de texto puro numa tela estreita é anticlímax. */}
       <div class="order-2 flex items-center bg-base-900 px-6 py-12
-        md:order-1 md:px-12 lg:px-20 lg:py-20">
+        md:order-1 md:px-12 lg:p-20">
         <div class="mx-auto w-full max-w-lg">
-          <p class="text-[0.6875rem] font-semibold uppercase
-            tracking-[0.2em] text-secondary">
-            Coleção de inverno
-          </p>
-          <h1 class="mt-5 font-brand text-4xl font-bold uppercase
+          <h1 class="font-brand text-4xl font-bold uppercase
             leading-[0.95] text-white md:text-5xl lg:text-6xl">
             {principal.title}
           </h1>
@@ -60,7 +56,7 @@ const atalhos = slides.slice(1, 4);
         <img
           src={principal.img}
           alt={principal.alt || principal.title || ''}
-          class="h-full max-h-[36rem] w-full object-cover md:max-h-none"
+          class="size-full max-h-[36rem] object-cover md:max-h-none"
           width="1200"
           height="1400"
         />
@@ -72,8 +68,8 @@ const atalhos = slides.slice(1, 4);
         {atalhos.map((slide) => (
           <a
             href={slide.buttonLink || slide.href || '/'}
-            class="group border-t border-base-200 px-6 py-6 no-underline
-            transition hover:bg-base-100 md:border-e md:last:border-e-0"
+            class="group border-t border-base-200 p-6 no-underline transition
+            hover:bg-base-100 md:border-e md:last:border-e-0"
           >
             <h2 class="text-[0.8125rem] font-bold uppercase tracking-[0.14em]
               text-base-900 transition group-hover:text-primary">

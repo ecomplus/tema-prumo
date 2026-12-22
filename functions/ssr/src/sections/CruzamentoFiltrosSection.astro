@@ -1,67 +1,45 @@
 ---
 /*
- * Seção de cruzamento de filtros — variante prumo.
+ * Atalho por dois filtros.
  *
- * A home não deve oferecer só um eixo de navegação, e sim o CRUZAMENTO de
- * dois: intenção (caimento) e restrição (colarinho).
- * Um eixo sozinho ainda devolve produto que não serve.
+ * Quem compra camisa sabe o colarinho e o caimento. Os dois juntos dão a
+ * lista que serve.
  *
- * Filtra o catálogo de verdade: a grade está cadastrada como especificação de
- * produto e o parâmetro (`specifications.tamanho.value`) foi verificado direto na API. O valor
- * vai em minúsculo, que é o que ela aceita.
+ * As combinações vêm do cadastro (`~/lib/cruzamento`): o que não tem produto
+ * aparece apagado e sem link. Sem especificação cadastrada, o bloco some.
  */
+import { cruzar } from '~/lib/cruzamento';
+import { urlFiltro } from '~/lib/specs';
+
 export type Props = { cmsPreview?: Record<string, unknown> };
 
-const linhas = [
-  {
-    "nome": "Justo",
-    "slug": "camisaria"
-  },
-  {
-    "nome": "Regular",
-    "slug": "camisaria"
-  },
-  {
-    "nome": "Amplo",
-    "slug": "camisaria"
-  }
-];
-const colunas: Array<[string, string]> = [["1 (37)","1 (37)"],["2 (38)","2 (38)"],["3 (39)","3 (39)"],["4 (41)","4 (41)"],["5 (43)","5 (43)"]];
-
-const url = (slug: string, valor: string) =>
-  `/s/${slug}?specifications.tamanho.value=${encodeURIComponent(valor.toLowerCase())}`;
+const linhas = ['Slim', 'Regular', 'Solto'];
+const colunas = ['1 (37)', '2 (38)', '3 (39)', '4 (41)', '5 (43)'];
+const { isVazio, existe } = await cruzar(['Camisaria'], 'caimento', 'tamanho');
 ---
 
-<section class="ui-section">
-  <div class="mx-auto max-w-screen-xl px-4">
-    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
-      Atalho
-    </p>
-    <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
-      Já sabe o caimento e o seu colarinho?
-    </h2>
-    <p class="mt-3 max-w-xl text-sm text-base-600">
-      Cruze os dois e chegue direto no que serve.
-    </p>
-
-    <div class="mt-8 overflow-x-auto">
-      <table class="w-full min-w-[600px] border-collapse text-sm">
-        <caption class="sr-only">
-          Atalhos de busca. Já sabe o caimento e o seu colarinho?
-        </caption>
+{!isVazio && (
+  <section class="ui-section">
+    <h2 class="text-2xl text-base-900 ui-text-brand md:text-3xl">Caimento e colarinho</h2>
+    <div class="mt-5 overflow-x-auto">
+      <table class="w-full min-w-[34rem] border-collapse text-center text-sm">
+        <caption class="sr-only">Camisas por caimento e número de colarinho</caption>
         <tbody>
-          {linhas.map(({ nome, slug }) => (
+          {linhas.map((caimento) => (
             <tr>
-              <th class="border-b border-base-200 py-1 pr-3 text-left text-sm
-                font-semibold text-base-900">{nome}</th>
-              {colunas.map(([rotulo, valor]) => (
-                <td class="border-b border-base-200 p-1 text-center">
-                  <a
-                    href={url(slug, valor)}
-                    class="block rounded px-2 py-2 text-xs text-base-600
-                    transition hover:bg-primary hover:text-white"
-                    aria-label={`${nome} — ${rotulo}`}
-                  >{rotulo}</a>
+              <th class="w-32 border border-base-300 bg-base-100 px-4 text-left font-bold text-base-900">
+                {caimento}
+              </th>
+              {colunas.map((tamanho) => (
+                <td class="border border-base-300 p-0">
+                  {existe(caimento, tamanho) ? (
+                    <a
+                      href={urlFiltro('/camisaria', { caimento, tamanho })}
+                      aria-label={`${caimento}, tamanho ${tamanho}`}
+                      class="block py-4 font-semibold tabular-nums text-base-800 no-underline transition
+                      hover:bg-primary hover:text-white"
+                    >{tamanho}</a>
+                  ) : <span class="block py-4 text-base-300">{tamanho}</span>}
                 </td>
               ))}
             </tr>
@@ -69,5 +47,5 @@ const url = (slug: string, valor: string) =>
         </tbody>
       </table>
     </div>
-  </div>
-</section>
+  </section>
+)}

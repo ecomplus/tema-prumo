@@ -1,0 +1,68 @@
+---
+/*
+  FAIXA DE BENEFÍCIOS — variante Prumo (moda masculina).
+
+  Fica logo abaixo do hero: é onde os líderes respondem frete, parcela e troca
+  antes de o cliente ter que procurar. Dois itens são de qualquer loja, os
+  outros dois são a objeção deste nicho.
+
+  Frete, Pix e parcela saem de `settings.json`, pelos marcadores `{frete}`,
+  `{pix}` e `{parcelas}`. Item com marcador sem valor configurado é omitido —
+  a faixa não promete condição que a loja não tem.
+*/
+import type { CmsFields, InferCmsOutput } from '@@sf/content';
+import { preencherCondicoes } from '~/lib/condicoes';
+
+/*
+  Ícone por chave: classe escrita no JSON do conteúdo não gera CSS. `export`
+  porque o Astro iça `cmsFields`, que não enxergaria uma constante local.
+*/
+export const icones = {
+  ruler: 'i-mingcute-ruler-line',
+  'refresh-2': 'i-mingcute-refresh-2-line',
+  'bank-card': 'i-mingcute-bank-card-line',
+  truck: 'i-mingcute-truck-line',
+};
+
+export const cmsFields = ({
+  items: {
+    widget: 'list',
+    label: { pt: 'Benefícios', en: 'Benefits' },
+    summary: '{{fields.title}}',
+    fields: {
+      title: {
+        widget: 'string',
+        label: { pt: 'Benefício', en: 'Benefit' },
+      },
+      subtitle: {
+        widget: 'string',
+        label: { pt: 'Apoio', en: 'Support text' },
+      },
+      icon: {
+        widget: 'select',
+        label: { pt: 'Ícone', en: 'Icon' },
+        options: Object.keys(icones),
+      },
+    },
+  },
+}) as const satisfies CmsFields;
+
+export type Props = InferCmsOutput<typeof cmsFields>;
+const items = preencherCondicoes(Astro.props.items || []);
+---
+
+{items.length > 0 && (
+  <section class="bg-base-100 ui-section-slim">
+    <ul class="grid grid-cols-2 gap-5 p-5 md:grid-cols-4">
+      {items.map((item) => (
+        <li class="flex items-center gap-3">
+          <i class:list={[icones[item.icon as keyof typeof icones], 'shrink-0 text-2xl text-primary']}></i>
+          <div>
+            <p class="text-sm font-bold text-base-900">{item.title}</p>
+            {item.subtitle && <p class="text-xs text-base-600">{item.subtitle}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -17,7 +17,7 @@
                 <i v-else-if="stamp.icon === 'check'" class="i-check-badge"></i>
                 <i v-else class="i-arrow-path-rounded-square"></i>
               </span>
-              <span class="max-w-[140px] text-sm font-medium text-base-600">
+              <span class="max-w-[140px] text-sm font-medium text-current">
                 {{ stamp.alt }}
                 <i
                   v-if="stamp.href && stamp.href.charAt(0) !== '/'"
@@ -29,25 +29,27 @@
         </li>
       </ul>
       <div class="mx-auto flex flex-wrap items-center justify-end
-        gap-4 overflow-x-auto text-center text-2xl
+        gap-2 overflow-x-auto text-center text-2xl
         md:mx-0 md:flex-nowrap md:overflow-hidden">
-        <PaymentMethodFlag
+        <span
           v-for="paymentMethod in $settings.paymentMethods"
           :key="paymentMethod"
-          :flag="paymentMethod"
-          class="xl:w-12"
-          :class="paymentMethod !== 'boleto' && 'w-9'"
-        />
+          class="flex h-8 items-center rounded bg-white px-1.5"
+        >
+          <PaymentMethodFlag :flag="paymentMethod" class="w-9" />
+        </span>
       </div>
     </div>
     <div class="mt-7 justify-between gap-4
       text-center text-xs md:flex md:text-left">
       <div class="mb-3 md:mb-0">
-        @ {{ new Date().getFullYear() }} {{ $settings.corporateName }}
-        {{ $settings.address ? `/ ${$settings.address}` : '' }}
-        / {{ $settings.docNumber }}
+        {{ [
+          `© ${new Date().getFullYear()} ${$settings.corporateName || $settings.name}`,
+          $settings.address,
+          $settings.docNumber,
+        ].filter(Boolean).join(' / ') }}
       </div>
-      <ALink href="https://www.ecomplus.io/" class="italic text-[#37003c]">
+      <ALink href="https://www.ecomplus.io/" class="italic hover:underline">
         powered by <b>e-com.plus</b>
       </ALink>
     </div>

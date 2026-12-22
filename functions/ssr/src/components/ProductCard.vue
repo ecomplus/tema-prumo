@@ -63,16 +63,17 @@
         </span>
       </div>
 
-      <div class="mt-3 flex grow flex-col justify-between border-t-2
-        border-base-900 pt-3">
+      <div class="mt-3 flex grow flex-col border-t-2 border-base-900
+        pt-3 [&>:last-child]:mt-auto">
         <component
           :is="headingTag"
-          class="line-clamp-2 font-brand text-sm font-extrabold uppercase
+          class="line-clamp-2 pr-2 font-brand text-sm font-extrabold uppercase
           leading-tight tracking-wide no-underline"
           :class="isActive ? 'text-base-900' : 'text-base-500'"
         >
           {{ title }}
         </component>
+        <p v-if="ficha" class="mt-1 text-xs text-base-600">{{ ficha }}</p>
         <div class="pt-2">
           <div v-if="isActive" class="[&_*]:font-semibold">
             <Prices :product="product" />
@@ -150,6 +151,7 @@ import {
 } from '@@sf/composables/use-product-card';
 import { isMobile } from '@@sf/sf-lib';
 import { pedirGrade } from '~/state/grade-variacoes';
+import { textoSpec, useSpecs } from '~/lib/specs';
 import Prices from '~/components/Prices.vue';
 
 export type Props = UseProductCardProps & {
@@ -171,6 +173,16 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
+
+const specs = useSpecs(product);
+const ficha = computed(() => {
+  const caimento = textoSpec(specs.value, 'caimento').toLowerCase();
+  return [
+    textoSpec(specs.value, 'tecido'),
+    caimento && `caimento ${caimento}`,
+  ].filter(Boolean).join(' · ');
+});
+
 const isHovered = useElementHover(card);
 const wasHoveredOnce = ref(false);
 const unwatch = watch(isHovered, () => {

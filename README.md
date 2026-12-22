@@ -65,16 +65,25 @@ O catálogo é remoto: sem uma loja E-Com Plus configurada (`npm run setup`), as
 vitrines de produto vêm vazias — o hero, os banners e a seção de nicho
 renderizam normalmente.
 
+## De onde vêm os dados
+
+- **A especificação vem do cadastro.** Card, ficha do produto e filtros leem
+  `product.specifications` por `src/lib/specs.ts` (tecido, caimento, passadoria). Produto sem a chave
+  simplesmente não mostra o dado. Na demo quem preenche é
+  `demo-catalog/specs-curadas.mjs`.
+- **Busca e relacionados ficam no nicho** por `fixedParams` em
+  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
+  temas. Loja com catálogo próprio pode apagar esse campo.
+
 ## Pendências conhecidas
 
-- **A régua de medidas é maquete estática.** Não vem do cadastro de produto.
+- **A régua de medidas é ilustrativa** e mora em `src/lib/medidas.ts`, usada pela
+  home e pela ficha. Trocar pela tabela real da marca.
 - **O "repetir pedido" é copy, não recurso.** O link vai para `/app/account`,
   que existe no starter, mas o fluxo de um clique descrito na seção depende do
   smart shelves ser produtizado. Está marcado no componente.
 - Logo e ícone são wordmarks placeholder rasterizados. Ao fechar a identidade,
   vetorizar o texto.
-- As rotas (`/s/camisaria`, `/p/medidas`…) só respondem depois que o catálogo
-  tiver as categorias correspondentes.
 - Se a hipótese avançar, vale criar a marca em `brands.ts` e a rota
   `/demo/prumo` no site, como já existe para as três primeiras variantes.
 

@@ -28,6 +28,12 @@ import { genTailwindConfig } from '@cloudcommerce/storefront/config/storefront.t
  */
 const themeOptions = {
   generalIconSets: [iMingcute],
+  /*
+   * O pacote apelida `i-close` para `x-mark`, nome do heroicons. No conjunto
+   * deste tema ele se chama `close-line`: sem o apelido o botão de fechar do menu,
+   * da busca e do carrinho sai vazio, e o build só avisa no meio do log.
+   */
+  iconAliases: { close: 'close-line' },
   baseColor: {
     50: '#f8f8f6',
     100: '#eeefe9',

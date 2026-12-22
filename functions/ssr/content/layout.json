@@ -31,7 +31,23 @@
       ],
       "random": 0
     },
-    "isAlphabeticalSortSubmenu": false
+    "isAlphabeticalSortSubmenu": false,
+    "custom": {
+      "atalhos": [
+        {
+          "title": "Camisa social",
+          "href": "/camisaria?f%5Cspecifications.tipo.value=social"
+        },
+        {
+          "title": "Ternos",
+          "href": "/alfaiataria-masculina?f%5Cspecifications.tipo.value=terno"
+        },
+        {
+          "title": "Guia de medidas",
+          "href": "/p/medidas"
+        }
+      ]
+    }
   },
   "footer": {
     "categoriesList": {
